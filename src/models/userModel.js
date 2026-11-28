@@ -2,7 +2,7 @@ const bcrypt = require('bcryptjs');
 const { query } = require('../config/db');
 const { ApiError } = require('../utils/helpers');
 
-const DEV = process.env.NODE_ENV !== 'production';
+const DEV = process.env.NODE_ENV !== 'production' || process.env.DEMO_OTP === 'true';
 const hashOtp = (otp) => bcrypt.hashSync(otp, 8);
 
 const sendOtp = async (phone) => {
